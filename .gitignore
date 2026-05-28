@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+
+*.log
+*.log~
+
+results.csv
+results.txt
+logs.txt
+z.txt
+aca_py_report.csv

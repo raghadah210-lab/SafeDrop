@@ -1,0 +1,117 @@
+✅ ملخص الأوامر السريعة
+
+تشغيل	
+docker-compose up -d
+
+إيقاف	
+docker-compose down
+
+عرض الحالة	
+docker ps 
+
+عرض الـ logs	
+docker logs -f acapy
+
+حذف الحاوية	
+docker rm -f acapy
+
+إعادة التشغيل	
+docker-compose restart
+
+
+
+
+# تشغيل الحاوية في الخلفية (detached mode)
+docker-compose up -d
+
+# تشغيل الحاوية وعرض الـ logs
+docker-compose up
+
+# تشغيل حاوية معينة فقط
+docker-compose up acapy
+
+
+# إيقاف الحاوية
+docker-compose down
+
+# إيقاف وإزالة الحاويات نهائياً
+docker-compose down -v
+
+# إيقاف حاوية معينة
+docker stop acapy
+
+
+
+# عرض الحاويات العاملة
+docker ps
+
+# عرض جميع الحاويات (بما فيها المتوقفة)
+docker ps -a
+
+# عرض حالة حاوية معينة
+docker ps -a | grep acapy
+
+# عرض إحصائيات الحاوية (CPU, RAM)
+docker stats acapy
+
+
+# عرض الـ logs
+docker logs acapy
+
+# متابعة الـ logs في الوقت الفعلي
+docker logs -f acapy
+
+# عرض آخر 50 سطر
+docker logs --tail 50 acapy
+
+# عرض الـ logs مع الطوابع الزمنية
+docker logs -t acapy
+
+# بناء الصورة وتشغيلها (أول مرة)
+docker-compose up -d --build
+
+# إنشاء حاوية بدون تشغيلها
+docker create --name acapy ghcr.io/openwallet-foundation/acapy-agent:1.6.0
+
+
+# إيقاف ثم حذف الحاوية
+docker stop acapy
+docker rm acapy
+
+# حذف بالقوة (force remove)
+docker rm -f acapy
+
+# حذف جميع الحاويات المتوقفة
+docker container prune
+
+# حذف كل شيء (حاويات، شبكات، وحدات تخزين)
+docker system prune -a
+
+
+
+
+
+🔧 أوامر إدارة المحافظ (Wallets) في ACA-Py
+1️⃣ عرض جميع المحافظ
+
+curl -s "http://localhost:8021/multitenancy/wallets" \
+  -H "Authorization: Bearer <your_token>" | python -m json.tool
+2️⃣ إنشاء محفظة جديدة
+
+curl -X POST http://localhost:8021/multitenancy/wallet \
+  -H "Content-Type: application/json" \
+  -d '{
+    "wallet_name": "new-wallet",
+    "wallet_key": "new-wallet-key",
+    "wallet_type": "askar",
+    "key_management_mode": "managed",
+    "label": "New Wallet"
+  }'
+3️⃣ عرض محفظة معينة
+
+curl -s "http://localhost:8021/multitenancy/wallet/<wallet_id>" \
+  -H "Authorization: Bearer <token>"
+4️⃣ حذف محفظة
+
+curl -X POST "http://localhost:8021/multitenancy/wallet/<wallet_id>/remove" \
+  -H "Authorization: Bearer <token>"

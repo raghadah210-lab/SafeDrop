@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  acapy:
+    image: ghcr.io/openwallet-foundation/acapy-agent:1.6.0
+    container_name: acapy
+    ports:
+      - "8020:8020"
+      - "8021:8021"
+    command: >
+      start
+      --label "Multi-Tenant Agent"
+      --inbound-transport http 0.0.0.0 8020
+      --outbound-transport http
+      --admin 0.0.0.0 8021
+      --admin-insecure-mode
+      --endpoint http://localhost:8020
+      --wallet-type askar
+      --wallet-name base-wallet
+      --wallet-key base-key
+      --auto-provision
+      --multitenant
+      --multitenant-admin
+      --jwt-secret "secret-key-for-jwt"
+      --wallet-allow-insecure-seed http://test.bcovrin.vonx.io/genesis
+      --genesis-url
+      --log-level info
+      --log-level debug
+    restart: unless-stopped
